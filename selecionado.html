@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do imóvel — HABITAT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / NAVEGAÇÃO ===================== -->
+  <header class="header">
+    <nav class="container nav">
+      <a class="marca" href="index.html">HABI<span>TAT</span></a>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="alternarMenu(this)">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#vitrine">Imóveis</a></li>
+        <li><a href="index.html#depoimentos">Depoimentos</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <a href="index.html#vitrine" class="voltar">&larr; Voltar para os imóveis</a>
+
+    <!-- Conteúdo preenchido via JavaScript conforme o ?id da URL -->
+    <section id="detalhe" class="detalhe">
+      <div>
+        <span class="badge-bairro" id="d-bairro" style="position:static; display:inline-block; margin-bottom:14px;"></span>
+        <img id="d-img" class="detalhe-img" src="" alt="">
+      </div>
+      <div>
+        <p class="eyebrow">Imóvel selecionado</p>
+        <h1 id="d-nome"></h1>
+        <p class="muted" id="d-resumo"></p>
+
+        <div class="preco-grande" id="d-preco"></div>
+
+        <p id="d-descricao"></p>
+
+        <div class="ficha">
+          <div class="item"><span class="k">Quartos</span><span class="v" id="d-quartos"></span></div>
+          <div class="item"><span class="k">Banheiros</span><span class="v" id="d-banheiros"></span></div>
+          <div class="item"><span class="k">Vagas de garagem</span><span class="v" id="d-vagas"></span></div>
+          <div class="item"><span class="k">Área</span><span class="v" id="d-area"></span></div>
+        </div>
+
+        <div class="detalhe-acoes">
+          <a href="#contato" class="btn btn-brass">Tenho interesse</a>
+          <a href="index.html#vitrine" class="btn btn-outline">Ver outros imóveis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensagem caso o id seja inválido -->
+    <section id="nao-encontrado" class="text-center" style="display:none; padding:60px 0;">
+      <h1 class="secao-titulo">Imóvel não encontrado</h1>
+      <p class="muted">O imóvel que você procura não está disponível.</p>
+      <a href="index.html#vitrine" class="btn btn-brass" style="margin-top:14px;">Voltar para a vitrine</a>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer id="contato" class="rodape" style="margin-top:40px;">
+    <div class="container">
+      <div class="colunas">
+        <div>
+          <div class="marca">HABI<span>TAT</span></div>
+          <p>Imóveis selecionados com curadoria e atendimento humano.</p>
+        </div>
+        <div>
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html#vitrine">Imóveis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li>contato@habitat.com.br</li>
+            <li>(61) 3333-0000</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="linha">
+      <p class="creditos">© 2025 HABITAT Imóveis · Projeto acadêmico.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Menu hambúrguer
+    function alternarMenu(botao) {
+      const menu = document.getElementById("menu");
+      const aberto = menu.classList.toggle("open");
+      botao.setAttribute("aria-expanded", aberto);
+    }
+
+    // ---------- Dados dos imóveis ----------
+    const IMOVEIS = {
+      1: { nome: "Apartamento Vista Parque", bairro: "Asa Sul · Brasília", img: "img/imovel-1.svg",
+           resumo: "2 quartos · 78 m² · varanda integrada voltada para o parque.",
+           preco: "R$ 720.000",
+           descricao: "Apartamento de 78 m² no coração da Asa Sul, com dois quartos (uma suíte), varanda integrada à sala e vista permanente para a área verde do parque. Edifício com portaria 24h, academia e dois elevadores, a poucos passos de comércio, escolas e estações de metrô.",
+           quartos: "2", banheiros: "2", vagas: "1", area: "78 m²" },
+      2: { nome: "Casa Jardim das Acácias", bairro: "Lago Sul · Brasília", img: "img/imovel-2.svg",
+           resumo: "3 quartos · 180 m² · quintal com jardim e churrasqueira.",
+           preco: "R$ 1.250.000",
+           descricao: "Casa térrea de 180 m² em condomínio arborizado no Lago Sul. Três quartos, sendo uma suíte master, sala ampla com pé-direito alto, cozinha americana e quintal com jardim, churrasqueira e espaço gourmet. Tranquilidade sem abrir mão da cidade.",
+           quartos: "3", banheiros: "3", vagas: "2", area: "180 m²" },
+      3: { nome: "Cobertura Duplex Horizonte", bairro: "Águas Claras", img: "img/imovel-3.svg",
+           resumo: "4 suítes · 240 m² · terraço privativo com piscina aquecida.",
+           preco: "R$ 2.480.000",
+           descricao: "Cobertura duplex de 240 m² com quatro suítes, sala em dois ambientes e terraço privativo com piscina aquecida e deck de madeira. Acabamento de alto padrão, automação residencial e quatro vagas de garagem, com vista panorâmica da cidade ao entardecer.",
+           quartos: "4", banheiros: "5", vagas: "4", area: "240 m²" },
+      4: { nome: "Studio Compacto Centro", bairro: "Setor Comercial", img: "img/imovel-4.svg",
+           resumo: "1 quarto · 38 m² · mobiliado e pronto para morar.",
+           preco: "R$ 395.000",
+           descricao: "Studio inteligente de 38 m² totalmente mobiliado, no centro da cidade. Ambiente integrado, cozinha equipada e marcenaria planejada que aproveita cada metro. Edifício com coworking, lavanderia compartilhada e bicicletário — ideal como primeiro imóvel ou investimento para locação.",
+           quartos: "1", banheiros: "1", vagas: "1", area: "38 m²" },
+      5: { nome: "Casa de Campo Vale Verde", bairro: "Região dos Lagos", img: "img/imovel-5.svg",
+           resumo: "3 quartos · 210 m² · terreno de 1.000 m² com pomar.",
+           preco: "R$ 890.000",
+           descricao: "Casa de campo de 210 m² em terreno de 1.000 m², cercada por natureza. Três quartos, varanda ampla com rede, lareira na sala e pomar com árvores frutíferas. Conta com energia solar e poço artesiano — um refúgio para fins de semana ou moradia definitiva.",
+           quartos: "3", banheiros: "2", vagas: "4", area: "210 m²" },
+      6: { nome: "Apartamento Beira-Mar", bairro: "Orla Marítima", img: "img/imovel-6.svg",
+           resumo: "3 suítes · 132 m² · varanda gourmet com vista para o mar.",
+           preco: "R$ 1.640.000",
+           descricao: "Apartamento de 132 m² na primeira quadra da orla, com três suítes e varanda gourmet de frente para o mar. Condomínio com piscina, spa, quadra e acesso direto à praia. Posição privilegiada para acompanhar o nascer do sol sobre o oceano.",
+           quartos: "3", banheiros: "3", vagas: "2", area: "132 m²" }
+    };
+
+    // Lê ?id= e preenche a página
+    const id = new URLSearchParams(window.location.search).get("id");
+    const imovel = IMOVEIS[id];
+
+    if (imovel) {
+      document.title = imovel.nome + " — HABITAT";
+      document.getElementById("d-bairro").textContent = imovel.bairro;
+      const img = document.getElementById("d-img");
+      img.src = imovel.img; img.alt = imovel.nome;
+      document.getElementById("d-nome").textContent = imovel.nome;
+      document.getElementById("d-resumo").textContent = imovel.resumo;
+      document.getElementById("d-preco").textContent = imovel.preco;
+      document.getElementById("d-descricao").textContent = imovel.descricao;
+      document.getElementById("d-quartos").textContent = imovel.quartos;
+      document.getElementById("d-banheiros").textContent = imovel.banheiros;
+      document.getElementById("d-vagas").textContent = imovel.vagas;
+      document.getElementById("d-area").textContent = imovel.area;
+    } else {
+      document.getElementById("detalhe").style.display = "none";
+      document.getElementById("nao-encontrado").style.display = "block";
+    }
+  </script>
+</body>
+</html>

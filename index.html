@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HABITAT — Imóveis Selecionados</title>
+  <meta name="description" content="Imobiliária HABITAT: apartamentos, casas e coberturas selecionados (versão responsiva com Media Queries).">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- CSS próprio (responsividade via Media Queries) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO / NAVEGAÇÃO ===================== -->
+  <header class="header">
+    <nav class="container nav">
+      <a class="marca" href="index.html">HABI<span>TAT</span></a>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="alternarMenu(this)">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="menu">
+        <li><a class="active" href="index.html">Início</a></li>
+        <li><a href="index.html#vitrine">Imóveis</a></li>
+        <li><a href="index.html#depoimentos">Depoimentos</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===================== BANNER / HERO ===================== -->
+  <section class="hero">
+    <div class="container hero-conteudo">
+      <p class="eyebrow">Imobiliária boutique · desde 2009</p>
+      <h1>O imóvel certo<br>encontra você aqui.</h1>
+      <p>Uma seleção curada de apartamentos, casas e coberturas, com acompanhamento
+         dedicado do primeiro contato até a entrega das chaves.</p>
+      <a href="#vitrine" class="btn btn-brass">Ver imóveis disponíveis</a>
+
+      <div class="hero-stats">
+        <div><div class="num">+850</div><div class="lbl">famílias atendidas</div></div>
+        <div><div class="num">120</div><div class="lbl">imóveis no portfólio</div></div>
+        <div><div class="num">15 anos</div><div class="lbl">de experiência</div></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===================== VITRINE DE IMÓVEIS (CARDS) ===================== -->
+    <section id="vitrine" class="secao">
+      <div class="container">
+        <div class="cabecalho">
+          <p class="eyebrow">Portfólio</p>
+          <h2 class="secao-titulo">Imóveis em destaque</h2>
+          <p class="muted">Escolha um imóvel e veja todos os detalhes.</p>
+        </div>
+
+        <!-- A quantidade de colunas é controlada por Media Queries no CSS:
+             celular = 1 · tablet = 2 · desktop = 3 -->
+        <div class="grid">
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-1.svg" alt="Apartamento Vista Parque" loading="lazy">
+              <span class="badge-bairro">Asa Sul · Brasília</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Apartamento Vista Parque</h3>
+              <p class="resumo">2 quartos · 78 m² · varanda integrada voltada para o parque.</p>
+              <div class="preco">R$ 720.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=1" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-2.svg" alt="Casa Jardim das Acácias" loading="lazy">
+              <span class="badge-bairro">Lago Sul · Brasília</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Casa Jardim das Acácias</h3>
+              <p class="resumo">3 quartos · 180 m² · quintal com jardim e churrasqueira.</p>
+              <div class="preco">R$ 1.250.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=2" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-3.svg" alt="Cobertura Duplex Horizonte" loading="lazy">
+              <span class="badge-bairro">Águas Claras</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Cobertura Duplex Horizonte</h3>
+              <p class="resumo">4 suítes · 240 m² · terraço privativo com piscina aquecida.</p>
+              <div class="preco">R$ 2.480.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=3" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-4.svg" alt="Studio Compacto Centro" loading="lazy">
+              <span class="badge-bairro">Setor Comercial</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Studio Compacto Centro</h3>
+              <p class="resumo">1 quarto · 38 m² · mobiliado e pronto para morar.</p>
+              <div class="preco">R$ 395.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=4" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-5.svg" alt="Casa de Campo Vale Verde" loading="lazy">
+              <span class="badge-bairro">Região dos Lagos</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Casa de Campo Vale Verde</h3>
+              <p class="resumo">3 quartos · 210 m² · terreno de 1.000 m² com pomar.</p>
+              <div class="preco">R$ 890.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=5" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-figura">
+              <img src="img/imovel-6.svg" alt="Apartamento Beira-Mar" loading="lazy">
+              <span class="badge-bairro">Orla Marítima</span>
+            </div>
+            <div class="card-corpo">
+              <h3>Apartamento Beira-Mar</h3>
+              <p class="resumo">3 suítes · 132 m² · varanda gourmet com vista para o mar.</p>
+              <div class="preco">R$ 1.640.000 <small>à vista</small></div>
+              <a href="selecionado.html?id=6" class="btn btn-brass btn-block">Ver detalhes</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEPOIMENTOS ===================== -->
+    <section id="depoimentos" class="secao bg-branco">
+      <div class="container">
+        <div class="cabecalho">
+          <p class="eyebrow">Quem confiou na HABITAT</p>
+          <h2 class="secao-titulo">Depoimentos de clientes</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card-depo">
+            <div class="aspas">&ldquo;</div>
+            <p>Encontrei meu apartamento em duas semanas. Fui acompanhada com cuidado
+               do primeiro contato até a entrega das chaves.</p>
+            <div class="depo-autor">
+              <img src="img/avatar-1.svg" alt="Foto de Mariana Lopes">
+              <div><div class="nome">Mariana Lopes</div><div class="papel">Compradora · Asa Sul</div></div>
+            </div>
+          </div>
+          <div class="card-depo">
+            <div class="aspas">&ldquo;</div>
+            <p>Transparência total na negociação. Recebi todos os documentos organizados
+               e fechei o negócio sem nenhuma surpresa.</p>
+            <div class="depo-autor">
+              <img src="img/avatar-2.svg" alt="Foto de Carlos Eduardo">
+              <div><div class="nome">Carlos Eduardo</div><div class="papel">Investidor · Águas Claras</div></div>
+            </div>
+          </div>
+          <div class="card-depo">
+            <div class="aspas">&ldquo;</div>
+            <p>A equipe entendeu exatamente o que eu procurava e me mostrou só imóveis
+               dentro do meu perfil. Economizei muito tempo.</p>
+            <div class="depo-autor">
+              <img src="img/avatar-3.svg" alt="Foto de Rafaela Nunes">
+              <div><div class="nome">Rafaela Nunes</div><div class="papel">Locatária · Lago Sul</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer id="contato" class="rodape">
+    <div class="container">
+      <div class="colunas">
+        <div>
+          <div class="marca">HABI<span>TAT</span></div>
+          <p>Imóveis selecionados com curadoria e atendimento humano.
+             Realizamos o sonho da casa própria há 15 anos.</p>
+        </div>
+        <div>
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html#vitrine">Imóveis</a></li>
+            <li><a href="index.html#depoimentos">Depoimentos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <ul>
+            <li>contato@habitat.com.br</li>
+            <li>(61) 3333-0000</li>
+            <li>SCS Quadra 2, Brasília — DF</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="linha">
+      <p class="creditos">© 2025 HABITAT Imóveis · Projeto acadêmico — responsividade com Media Queries.</p>
+    </div>
+  </footer>
+
+  <!-- Único JS: abre/fecha o menu hambúrguer no celular -->
+  <script>
+    function alternarMenu(botao) {
+      const menu = document.getElementById("menu");
+      const aberto = menu.classList.toggle("open");
+      botao.setAttribute("aria-expanded", aberto);
+    }
+  </script>
+</body>
+</html>

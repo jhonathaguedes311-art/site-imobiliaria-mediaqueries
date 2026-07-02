@@ -1,0 +1,307 @@
+/* =========================================================
+   HABITAT — Imóveis Selecionados
+   ATIVIDADE 2: mesmo site, SEM Bootstrap.
+   Toda a responsividade é feita EXCLUSIVAMENTE com Media Queries.
+
+   Estratégia mobile-first:
+     - Estilos base   -> celular  (1 card por linha, menu hambúrguer)
+     - min-width:600px -> tablet  (2 cards por linha)
+     - min-width:992px -> desktop (3 cards por linha, menu na horizontal)
+   ========================================================= */
+
+/* ---------- Reset enxuto ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+ul { list-style: none; }
+
+:root {
+  --ink: #16243d;
+  --ink-soft: #2b3d5e;
+  --brass: #c29545;
+  --brass-dark: #a87d34;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --line: #e7e2d8;
+}
+
+body {
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .marca, .preco, .preco-grande, .num {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Container central reaproveitado em todas as seções */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+}
+.secao-titulo { font-size: 1.7rem; font-weight: 700; }
+.text-center { text-align: center; }
+.muted { color: var(--muted); }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn-brass { background: var(--brass); color: #14203a; }
+.btn-brass:hover { background: var(--brass-dark); color: #fff; }
+.btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-block { display: block; width: 100%; }
+
+/* =========================================================
+   CABEÇALHO / NAVEGAÇÃO  (base = celular)
+   ========================================================= */
+.header {
+  background: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+}
+.marca {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.marca span { color: var(--brass); }
+
+/* botão hambúrguer — visível só no celular/tablet */
+.nav-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 42px; height: 42px;
+  display: flex; flex-direction: column;
+  justify-content: center; gap: 5px;
+}
+.nav-toggle span {
+  display: block; height: 3px; width: 26px;
+  background: #fff; border-radius: 2px;
+}
+
+/* lista de links — escondida por padrão no celular */
+.nav-links {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 14px;
+}
+.nav-links.open { display: flex; }           /* aberto pelo hambúrguer */
+.nav-links a {
+  color: #d8def0;
+  font-weight: 500;
+  padding: 8px 4px;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--brass); }
+
+/* =========================================================
+   BANNER / HERO
+   ========================================================= */
+.hero {
+  min-height: 64vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(11,18,33,.85) 0%, rgba(11,18,33,.4) 100%),
+              url("../img/banner.svg") center/cover no-repeat;
+}
+.hero-conteudo { max-width: 640px; padding-block: 60px; }
+.hero h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.1; margin: 10px 0 14px; }
+.hero p { color: #e7ecf6; margin-bottom: 22px; max-width: 42ch; }
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 34px;
+}
+.hero-stats .num { font-size: 1.7rem; font-weight: 700; color: var(--brass); }
+.hero-stats .lbl { font-size: .8rem; color: #cdd5e6; }
+
+/* =========================================================
+   SEÇÕES
+   ========================================================= */
+.secao { padding-block: 56px; }
+.secao .cabecalho { text-align: center; margin-bottom: 40px; }
+.secao .cabecalho p.muted { margin-top: 6px; }
+.bg-branco { background: #fff; }
+
+/* ---------- GRID DE CARDS (base = 1 coluna no celular) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;     /* 1 card por linha (celular) */
+  gap: 26px;
+}
+
+/* ---------- Card de imóvel ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(22,36,61,.14);
+}
+.card-figura { position: relative; aspect-ratio: 4 / 3; }
+.card-figura img { width: 100%; height: 100%; object-fit: cover; }
+.badge-bairro {
+  position: absolute; top: 14px; left: 14px;
+  background: rgba(22,36,61,.85); color: #fff;
+  font-size: .75rem; padding: 5px 10px; border-radius: 999px;
+}
+.card-corpo { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.card-corpo h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.card-corpo .resumo { color: var(--muted); font-size: .95rem; flex: 1; }
+.preco { font-size: 1.3rem; font-weight: 700; margin: 14px 0; }
+.preco small { color: var(--muted); font-weight: 500; font-size: .8rem; }
+
+/* ---------- Card de depoimento ---------- */
+.card-depo {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+.card-depo .aspas { font-size: 3rem; line-height: 0.1; color: var(--brass); }
+.card-depo p { margin: 14px 0 18px; }
+.depo-autor { display: flex; align-items: center; gap: 12px; }
+.depo-autor img { width: 50px; height: 50px; border-radius: 50%; }
+.depo-autor .nome { font-weight: 600; }
+.depo-autor .papel { color: var(--muted); font-size: .85rem; }
+
+/* =========================================================
+   PÁGINA DO IMÓVEL SELECIONADO
+   ========================================================= */
+.voltar { display: inline-block; margin: 30px 0 10px; color: var(--ink-soft); }
+.voltar:hover { color: var(--brass-dark); }
+
+.detalhe {
+  display: grid;
+  grid-template-columns: 1fr;     /* empilhado no celular */
+  gap: 36px;
+  align-items: start;
+  padding-bottom: 50px;
+}
+.detalhe-img { border-radius: 16px; border: 1px solid var(--line); width: 100%; }
+.detalhe h1 { font-size: 1.8rem; margin: 6px 0; }
+.preco-grande { font-size: 2.1rem; font-weight: 700; margin: 16px 0; }
+.ficha {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 8px 16px;
+  margin: 22px 0;
+}
+.ficha .item {
+  display: flex; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.ficha .item:last-child { border-bottom: none; }
+.ficha .item .k { color: var(--muted); }
+.ficha .item .v { font-weight: 600; }
+.detalhe-acoes { display: flex; flex-direction: column; gap: 12px; }
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape { background: var(--ink); color: #c9d2e6; padding-block: 50px 26px; }
+.rodape .colunas { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.rodape h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+.rodape a { color: #c9d2e6; }
+.rodape a:hover { color: var(--brass); }
+.rodape .marca { font-size: 1.3rem; margin-bottom: 8px; }
+.rodape .linha { border: none; border-top: 1px solid #33415f; margin: 28px 0 16px; }
+.rodape .creditos { text-align: center; font-size: .85rem; }
+
+/* Acessibilidade */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+
+/* =========================================================
+   ===============  MEDIA QUERIES (o coração da Atividade 2)
+   ========================================================= */
+
+/* -------- TABLET: a partir de 600px -------- */
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }   /* 2 cards por linha */
+  .secao-titulo { font-size: 2rem; }
+  .hero h1 { font-size: 2.7rem; }
+  .rodape .colunas { grid-template-columns: 1fr 1fr; }
+  .detalhe-acoes { flex-direction: row; }            /* botões lado a lado */
+}
+
+/* -------- DESKTOP: a partir de 992px -------- */
+@media (min-width: 992px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }   /* 3 cards por linha */
+
+  /* menu deixa de ser hambúrguer e fica na horizontal */
+  .nav { flex-wrap: nowrap; }
+  .nav-toggle { display: none; }
+  .nav-links {
+    display: flex;             /* sempre visível no desktop */
+    flex-direction: row;
+    width: auto;
+    gap: 10px;
+    padding-bottom: 0;
+  }
+  .nav-links a { padding: 8px 14px; }
+
+  .secao-titulo { font-size: 2.3rem; }
+  .hero { min-height: 70vh; }
+  .hero h1 { font-size: 3.6rem; }
+
+  /* página do imóvel: imagem e ficha lado a lado */
+  .detalhe { grid-template-columns: 1.4fr 1fr; gap: 50px; }
+
+  .rodape .colunas { grid-template-columns: 2fr 1fr 1.4fr; }
+}
+
+/* -------- Telas largas: a partir de 1200px (refino) -------- */
+@media (min-width: 1200px) {
+  .hero-conteudo { padding-block: 80px; }
+  .secao { padding-block: 72px; }
+}
